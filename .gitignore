@@ -1,0 +1,48 @@
+# Binaries
+bin/
+dist/
+tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go build artifacts
+*.out
+*.test
+coverage.out
+coverage.html
+coverage.xml
+
+# Go workspace
+go.work
+go.work.sum
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Keep example env
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker local data
+docker-data/
+postgres-data/
+redis-data/
+
+# Logs
+*.log
+logs/
