@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package pipeline.v1;
+
+option go_package = "github.com/qWer4Yk/edu-pipeline-service/gen/pipeline/v1;pipelinev1";
+
+import "google/protobuf/timestamp.proto";
+
+service PipelineService {
+  rpc CreatePipeline(CreatePipelineRequest) returns (PipelineResponse);
+  rpc GetPipeline(GetPipelineRequest) returns (PipelineResponse);
+  rpc ListPipelines(ListPipelinesRequest) returns (ListPipelinesResponse);
+  rpc IngestEvent(IngestEventRequest) returns (IngestEventResponse);
+  rpc GetRun(GetRunRequest) returns (PipelineRunResponse);
+}
+
+message StepSpec {
+  string name = 1;
+  string action = 2;
+  map<string, string> config = 3;
+}
+
+message Pipeline {
+  string id = 1;
+  string name = 2;
+  string event_type = 3;
+  repeated StepSpec steps = 4;
+  bool enabled = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreatePipelineRequest {
+  string name = 1;
+  string event_type = 2;
+  repeated StepSpec steps = 3;
+  bool enabled = 4;
+}
+
+message GetPipelineRequest {
+  string id = 1;
+}
+
+message ListPipelinesRequest {
+  string event_type = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+message ListPipelinesResponse {
+  repeated Pipeline pipelines = 1;
+}
+
+message PipelineResponse {
+  Pipeline pipeline = 1;
+}
+
+message IngestEventRequest {
+  string idempotency_key = 1;
+  string type = 2;
+  string source = 3;
+  bytes payload_json = 4;
+}
+
+message IngestEventResponse {
+  string event_id = 1;
+  bool deduplicated = 2;
+  repeated string run_ids = 3;
+}
+
+message GetRunRequest {
+  string id = 1;
+}
+
+message PipelineRun {
+  string id = 1;
+  string pipeline_id = 2;
+  string event_id = 3;
+  string status = 4;
+  string error_message = 5;
+  google.protobuf.Timestamp started_at = 6;
+  google.protobuf.Timestamp finished_at = 7;
+}
+
+message PipelineRunResponse {
+  PipelineRun run = 1;
+}
